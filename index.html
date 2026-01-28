@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karol Porbeni | Digital Marketing & Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark: #121212;
+            --dark-elevated: #1a1a1a;
+            --white: #f5f5f0;
+            --gray-100: #282828;
+            --gray-200: #333333;
+            --gray-400: #7a7a7a;
+            --gray-600: #a0a0a0;
+            --accent: #1DB954;
+            --accent-dim: #1ed760;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--black);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+            background: linear-gradient(to bottom, var(--black) 0%, transparent 100%);
+        }
+
+        .nav-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* About/Summary Section */
+        .about-section {
+            padding: 10rem 0 4rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-content {
+            max-width: 600px;
+        }
+
+        .about-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .about-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .about-content h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .about-text {
+            color: var(--gray-600);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 1.25rem;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Contact Sidebar */
+        .contact-sidebar {
+            padding: 2rem;
+            background: var(--dark-elevated);
+            border: 1px solid var(--gray-200);
+        }
+
+        .contact-sidebar h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gray-400);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .contact-item:first-of-type {
+            padding-top: 0;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .contact-item-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-400);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item-value {
+            font-size: 0.95rem;
+            color: var(--white);
+        }
+
+        .contact-item-value a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-item-value a:hover {
+            color: var(--accent);
+        }
+
+        .linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--accent);
+            color: var(--black);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .linkedin-link:hover {
+            background: var(--white);
+        }
+
+        .linkedin-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Section */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gray-400);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* Education */
+        .education-section {
+            padding: 4rem 0 3rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .education-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+        }
+
+        .education-meta {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .education-content h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-degree {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-details {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+        }
+
+        /* Experience */
+        .experience-section {
+            padding: 3rem 0 4rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .experience-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .experience-meta {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .experience-date {
+            margin-bottom: 0.25rem;
+        }
+
+        .experience-location {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+        }
+
+        .experience-content h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .experience-company {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .experience-description {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .experience-description li {
+            margin-bottom: 0.5rem;
+            margin-left: 1rem;
+        }
+
+        /* Leadership Section */
+        .leadership-section {
+            padding: 4rem 0;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* Campaign Results Section */
+        .results-section {
+            background: var(--dark);
+            padding: 5rem 0;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .results-intro {
+            max-width: 600px;
+            margin-bottom: 3rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .result-card {
+            background: var(--dark-elevated);
+            padding: 2rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            border-color: var(--accent);
+        }
+
+        .result-artist {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-metrics {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .result-metric {
+            text-align: left;
+        }
+
+        .result-metric-value {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .result-metric-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-top: 0.25rem;
+        }
+
+        /* Stats Bar (inside Campaign Results) */
+        .stats-section {
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Instrument Serif', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .stat-value span {
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Labels & Partners (inside Campaign Results) */
+        .partners-subsection {
+            padding-top: 3rem;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+        }
+
+        .partner-category h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gray-400);
+            margin-bottom: 1.5rem;
+        }
+
+        .partner-logos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .partner-logo {
+            padding: 0.6rem 1rem;
+            background: var(--dark-elevated);
+            border: 1px solid var(--gray-200);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            transition: all 0.2s ease;
+        }
+
+        .partner-logo:hover {
+            border-color: var(--accent);
+            color: var(--white);
+        }
+
+        .partner-more {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            font-style: italic;
+        }
+
+        /* Kma Brand Section */
+        .kma-section {
+            background: var(--dark);
+            padding: 5rem 0;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .kma-intro {
+            max-width: 650px;
+            margin-bottom: 4rem;
+        }
+
+        .kma-intro p {
+            color: var(--gray-600);
+            line-height: 1.8;
+        }
+
+        .brand-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .brand-card {
+            background: var(--dark-elevated);
+            border: 1px solid var(--gray-200);
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .brand-card:hover {
+            border-color: var(--accent);
+        }
+
+        .brand-card.primary {
+            border-color: var(--accent);
+        }
+
+        .brand-card.primary::before {
+            content: 'FLAGSHIP';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            padding: 0.3rem 0.6rem;
+            background: var(--accent);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .brand-card.sub::before {
+            content: 'SUB-BRAND';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            padding: 0.3rem 0.6rem;
+            background: var(--gray-200);
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+
+        .brand-handle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .brand-followers {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-description {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .brand-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .brand-stat {
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .brand-stat-value {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.25rem;
+            color: var(--white);
+        }
+
+        .brand-stat-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-top: 0.25rem;
+        }
+
+        .brand-highlights {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .brand-highlights h4 {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-400);
+            margin-bottom: 0.75rem;
+        }
+
+        .brand-highlights p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .artists-promoted {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .artists-promoted h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gray-400);
+            margin-bottom: 1.5rem;
+        }
+
+        .artist-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .artist-tag {
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--dark-elevated);
+            border: 1px solid var(--gray-200);
+            color: var(--gray-600);
+        }
+
+        /* Skills */
+        .skills-section {
+            border-top: 1px solid var(--gray-200);
+            padding: 5rem 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .skill-category h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-400);
+            margin-bottom: 1rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            .container { padding: 0 1.5rem; }
+            .about-section { padding: 8rem 0 4rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .partners-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .brand-cards { grid-template-columns: 1fr; }
+            .experience-item { grid-template-columns: 1fr; gap: 1rem; }
+            .education-item { grid-template-columns: 1fr; gap: 1rem; }
+            .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-name">Karol Porbeni</div>
+            <ul class="nav-links">
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#kma">Kma</a></li>
+                <li><a href="#skills">Skills</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. About / Summary Section with Contact -->
+        <section class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <div class="about-label">About Me</div>
+                        <h1>Karol Porbeni</h1>
+                        <div class="about-text">
+                            <p>
+                                I'm a digital marketing strategist and entrepreneur with a deep passion for music and how it moves through culture. I've worked across music, media, and corporate environments, leading data-driven marketing efforts for artists, brands, and Fortune 500 companies.
+                            </p>
+                            <p>
+                                As founder of KaySwan LLC, I've planned and executed multi-platform campaigns that reached millions, working closely with creative teams, production partners, and artists to develop compelling content and drive measurable growth. Alongside my entrepreneurial work, I've held corporate roles at Arch Capital Group, where I helped streamline workflows, supported AI-related initiatives, and created internal documentation to improve team efficiency.
+                            </p>
+                            <p>
+                                I currently manage marketing projects for platinum recording artist Cochise and collaborate with major record labels through Shaw Medium. I'm also a Management Leadership for Tomorrow (MLT) Career Prep Fellow, continuing to develop as a leader focused on blending creativity, strategy, and business impact.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="contact-sidebar">
+                        <h3>Contact</h3>
+                        <div class="contact-item">
+                            <div class="contact-item-label">Email</div>
+                            <div class="contact-item-value">
+                                <a href="mailto:karolp4105@gmail.com">karolp4105@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-label">Phone</div>
+                            <div class="contact-item-value">848-667-9146</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-label">Location</div>
+                            <div class="contact-item-value">New York, NY</div>
+                        </div>
+                        <a href="https://www.linkedin.com/in/karolporbeni/" target="_blank" class="linkedin-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                            LinkedIn Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Education -->
+        <section id="education" class="education-section">
+            <div class="container">
+                <div class="section-label">Education</div>
+                
+                <div class="education-item">
+                    <div class="education-meta">
+                        <div>May 2027</div>
+                    </div>
+                    <div class="education-content">
+                        <h3>Seton Hall University</h3>
+                        <div class="education-degree">Bachelor of Science in Information Technology Management</div>
+                        <div class="education-details">GPA: 3.8 · Dean's List (x4)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Experience (Full Resume - All Roles Together) -->
+        <section id="experience" class="experience-section">
+            <div class="container">
+                <div class="section-label">Experience</div>
+                
+                <div class="experience-list">
+                    <div class="experience-item">
+                        <div class="experience-meta">
+                            <div class="experience-date">July 2025 – Present</div>
+                            <div class="experience-location">New York, NY (Remote)</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Founder & Digital Marketing Strategist</h3>
+                            <div class="experience-company">KaySwan LLC</div>
+                            <ul class="experience-description">
+                                <li>Plan, develop, and execute creative marketing campaigns across social platforms for music artists and brands, coordinating with external agency and production partners.</li>
+                                <li>Create analytics reports and dashboards to track impressions, engagement, and conversions, presenting results clearly to guide future creative initiatives.</li>
+                                <li>Analyze campaign performance data to identify trends, refine content strategy, and deliver actionable, data-driven recommendations for artist marketing.</li>
+                                <li>Build lasting client relationships by delivering transparent reporting, clear communication, and consistently measurable results across local and global executions.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-meta">
+                            <div class="experience-date">May 2025 – Aug 2025</div>
+                            <div class="experience-location">New York, NY</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Claims Intern</h3>
+                            <div class="experience-company">Arch Capital Group</div>
+                            <ul class="experience-description">
+                                <li>Streamlined claims intake by verifying policy data and routing to adjusters, reducing processing delays by 20%.</li>
+                                <li>Partnered with cross-functional teams (Subrogation, SIU, Property, Auto) to gain holistic lifecycle exposure and identify workflow gaps.</li>
+                                <li>Authored process documents and training guides adopted by team leads to improve onboarding efficiency.</li>
+                                <li>Conducted file reviews and evidence gathering, directly supporting senior adjusters in claim resolution.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-meta">
+                            <div class="experience-date">Sep 2024 – Present</div>
+                            <div class="experience-location">New York, NY (Remote)</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Digital Marketing Project Manager</h3>
+                            <div class="experience-company">Cochise (Platinum Recording Artist)</div>
+                            <ul class="experience-description">
+                                <li>Support the development of creative campaigns and execution across internal teams and external production partners, specific to artist marketing and content promotion.</li>
+                                <li>Build analytics-driven content roadmaps, generating 500K+ impressions and measurable fanbase growth through strategic storytelling.</li>
+                                <li>Apply agile methods to track KPIs, optimize workflows, and boost audience engagement by double digits.</li>
+                                <li>Coordinate cross-functional creative, technical, and marketing teams to maximize campaign performance across multiple platforms.</li>
+                                <li>Negotiate partnerships with influencers and creative teams, ensuring consistent branding and approvals for various campaign executions.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-meta">
+                            <div class="experience-date">May 2024 – Aug 2024</div>
+                            <div class="experience-location">New York, NY</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Project Management Intern</h3>
+                            <div class="experience-company">Arch Capital Group</div>
+                            <ul class="experience-description">
+                                <li>Optimized recruitment workflows using lean methodology, reducing average time-to-hire by 30%.</li>
+                                <li>Supported AI integration project by defining requirements, timelines, and KPIs to accelerate adoption across departments.</li>
+                                <li>Conducted competitor market research, informing the executive team's digital strategy roadmap.</li>
+                                <li>Coordinated website optimization project, tracking performance metrics and aligning cross-functional stakeholders on delivery goals.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-meta">
+                            <div class="experience-date">May 2022 – Present</div>
+                            <div class="experience-location">New York, NY (Remote)</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Digital Marketing Strategist</h3>
+                            <div class="experience-company">Shaw Medium</div>
+                            <ul class="experience-description">
+                                <li>Analyze social media algorithms and platform trends to optimize content strategy across the global music landscape.</li>
+                                <li>Develop data-driven content frameworks and campaign workflows, leveraging cross-platform analytics to maximize reach for artist and partner marketing.</li>
+                                <li>Execute targeted social media campaigns for major record label partnerships, utilizing audience segmentation and behavioral insights to reach 1M+ users.</li>
+                                <li>Design and implement A/B testing protocols for social content, integrating performance metrics to refine campaign strategies and improve client KPIs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Leadership & Affiliations -->
+        <section class="leadership-section">
+            <div class="container">
+                <div class="section-label">Leadership & Affiliations</div>
+                
+                <div class="experience-list">
+                    <div class="experience-item">
+                        <div class="experience-meta">
+                            <div class="experience-date">Feb 2025 – Present</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Career Prep Fellow</h3>
+                            <div class="experience-company">Management Leadership for Tomorrow (MLT)</div>
+                            <p class="experience-description">
+                                Selected from 3,000+ applicants for an 18-month leadership development program. 
+                                Collaborate with Fortune 500 executives through seminars, networking events, 
+                                and professional development workshops.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-meta">
+                            <div class="experience-date">Achieved</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Eagle Scout</h3>
+                            <div class="experience-company">Boy Scouts of America</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Campaign Results (with Stats + Labels/Brands) -->
+        <section id="results" class="results-section">
+            <div class="container">
+                <div class="section-label">Campaign Results</div>
+                <p class="results-intro">
+                    Selected outcomes from campaigns managed through KaySwan LLC. 
+                    All metrics represent organic reach and engagement across Twitter/X.
+                </p>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-artist">Cochise</div>
+                        <div class="result-metrics">
+                            <div class="result-metric">
+                                <div class="result-metric-value">63K</div>
+                                <div class="result-metric-label">Engagements</div>
+                            </div>
+                            <div class="result-metric">
+                                <div class="result-metric-value">6.5M</div>
+                                <div class="result-metric-label">Views</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-artist">Sneak</div>
+                        <div class="result-metrics">
+                            <div class="result-metric">
+                                <div class="result-metric-value">48K</div>
+                                <div class="result-metric-label">Engagements</div>
+                            </div>
+                            <div class="result-metric">
+                                <div class="result-metric-value">4.5M</div>
+                                <div class="result-metric-label">Views</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-artist">Kioracks</div>
+                        <div class="result-metrics">
+                            <div class="result-metric">
+                                <div class="result-metric-value">31K</div>
+                                <div class="result-metric-label">Engagements</div>
+                            </div>
+                            <div class="result-metric">
+                                <div class="result-metric-value">1.9M</div>
+                                <div class="result-metric-label">Views</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-artist">Kels</div>
+                        <div class="result-metrics">
+                            <div class="result-metric">
+                                <div class="result-metric-value">29K</div>
+                                <div class="result-metric-label">Engagements</div>
+                            </div>
+                            <div class="result-metric">
+                                <div class="result-metric-value">5M</div>
+                                <div class="result-metric-label">Views</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-artist">seventhirtyatmorning</div>
+                        <div class="result-metrics">
+                            <div class="result-metric">
+                                <div class="result-metric-value">19K</div>
+                                <div class="result-metric-label">Engagements</div>
+                            </div>
+                            <div class="result-metric">
+                                <div class="result-metric-value">1M</div>
+                                <div class="result-metric-label">Views</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-artist">Rolling Loud Coverage</div>
+                        <div class="result-metrics">
+                            <div class="result-metric">
+                                <div class="result-metric-value">31K</div>
+                                <div class="result-metric-label">Engagements</div>
+                            </div>
+                            <div class="result-metric">
+                                <div class="result-metric-value">1M</div>
+                                <div class="result-metric-label">Views</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="stats-section">
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-value">11<span>M+</span></div>
+                            <div class="stat-label">Total Views</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1<span>M+</span></div>
+                            <div class="stat-label">Audience Reach</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">20<span>+</span></div>
+                            <div class="stat-label">Campaigns Managed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">50<span>+</span></div>
+                            <div class="stat-label">Network Partners</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Labels & Partners -->
+                <div class="partners-subsection">
+                    <div class="partners-grid">
+                        <div class="partner-category">
+                            <h3>Record Labels</h3>
+                            <div class="partner-logos">
+                                <span class="partner-logo">Interscope</span>
+                                <span class="partner-logo">Republic Records</span>
+                                <span class="partner-logo">Universal Music Group</span>
+                                <span class="partner-logo">Def Jam</span>
+                                <span class="partner-logo">Atlantic Records</span>
+                                <span class="partner-logo">ONErpm</span>
+                                <span class="partner-logo">Warner Music</span>
+                                <span class="partner-more">+ more</span>
+                            </div>
+                        </div>
+                        <div class="partner-category">
+                            <h3>Brands & Media</h3>
+                            <div class="partner-logos">
+                                <span class="partner-logo">Max</span>
+                                <span class="partner-logo">EA Sports</span>
+                                <span class="partner-logo">Epic Games</span>
+                                <span class="partner-logo">Prime Video</span>
+                                <span class="partner-logo">XXL</span>
+                                <span class="partner-logo">Twitch</span>
+                                <span class="partner-logo">Billboard</span>
+                                <span class="partner-logo">Complex</span>
+                                <span class="partner-logo">Rolling Loud</span>
+                                <span class="partner-logo">Apple Music</span>
+                                <span class="partner-more">+ more</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Kma Section -->
+        <section id="kma" class="kma-section">
+            <div class="container">
+                <div class="section-label">Founder & Digital Marketing Strategy</div>
+                <div class="section-title">Personal Brand & Music Discovery Platforms</div>
+                
+                <div class="kma-intro">
+                    <p>
+                        Kma is my personal brand and flagship platform for creative and promotional content within the music industry. 
+                        Specializing in artist promotion and music discovery, these accounts have established themselves as influential presences 
+                        in the digital music marketing space, serving as a bridge between emerging talent and mainstream audiences.
+                    </p>
+                </div>
+
+                <div class="brand-cards">
+                    <!-- Kma Card -->
+                    <div class="brand-card primary">
+                        <div class="brand-handle">@KmaFr_</div>
+                        <div class="brand-followers">23.7K Followers</div>
+                        <p class="brand-description">
+                            The main account where my brand originated. It serves as my primary platform for both creative and marketing work, where I showcase my personality while managing promotional campaigns and highlighting my professional photography.
+                        </p>
+                        <div class="brand-stats">
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">415M+</div>
+                                <div class="brand-stat-label">Annual Impressions</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">7.7M+</div>
+                                <div class="brand-stat-label">Likes</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">345K+</div>
+                                <div class="brand-stat-label">Profile Visits</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">4%</div>
+                                <div class="brand-stat-label">Engagement Rate</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">575+</div>
+                                <div class="brand-stat-label">Artists Promoted</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">920+</div>
+                                <div class="brand-stat-label">Campaigns Run</div>
+                            </div>
+                        </div>
+                        <div class="brand-highlights">
+                            <h4>Notable Impact</h4>
+                            <p>150+ Billboard charted songs/albums promoted. Strategic partnerships contributing to chart-topping releases.</p>
+                        </div>
+                    </div>
+
+                    <!-- Songs That Go Hard Card -->
+                    <div class="brand-card sub">
+                        <div class="brand-handle">@songsgohard</div>
+                        <div class="brand-followers">57.3K Followers</div>
+                        <p class="brand-description">
+                            Songs That Go Hard is a sub-brand dedicated to helping people discover music from both popular and emerging artists. The page runs marketing campaigns and promotional content while maintaining an authentic, curator-driven approach to music discovery.
+                        </p>
+                        <div class="brand-stats">
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">75M+</div>
+                                <div class="brand-stat-label">Yearly Impressions</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">1.15M+</div>
+                                <div class="brand-stat-label">Likes</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">115K+</div>
+                                <div class="brand-stat-label">Profile Visits</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">3.7%</div>
+                                <div class="brand-stat-label">Engagement Rate</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">140+</div>
+                                <div class="brand-stat-label">Artists Promoted</div>
+                            </div>
+                            <div class="brand-stat">
+                                <div class="brand-stat-value">3,300+</div>
+                                <div class="brand-stat-label">Avg Monthly Growth</div>
+                            </div>
+                        </div>
+                        <div class="brand-highlights">
+                            <h4>Growth Trajectory</h4>
+                            <p>Scaled from under 500 monthly followers to consistently averaging 3,300+ new followers per month, with peak performance reaching over 10,000 in February 2025.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artists Promoted -->
+                <div class="artists-promoted">
+                    <h4>Artists Promoted</h4>
+                    <div class="artist-tags">
+                        <span class="artist-tag">Drake</span>
+                        <span class="artist-tag">Yeat</span>
+                        <span class="artist-tag">Gunna</span>
+                        <span class="artist-tag">Future</span>
+                        <span class="artist-tag">Juice WRLD</span>
+                        <span class="artist-tag">Lil Baby</span>
+                        <span class="artist-tag">The Weeknd</span>
+                        <span class="artist-tag">Playboi Carti</span>
+                        <span class="artist-tag">Ken Carson</span>
+                        <span class="artist-tag">Destroy Lonely</span>
+                        <span class="artist-tag">Travis Scott</span>
+                        <span class="artist-tag">Young Thug</span>
+                        <span class="artist-tag">Eminem</span>
+                        <span class="artist-tag">Central Cee</span>
+                        <span class="artist-tag">Trippie Redd</span>
+                        <span class="artist-tag">Cochise</span>
+                        <span class="artist-tag">A$AP Rocky</span>
+                        <span class="artist-tag">Baby Keem</span>
+                        <span class="artist-tag">SZA</span>
+                        <span class="artist-tag">Lil Nas X</span>
+                        <span class="artist-tag">+ many more</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Skills -->
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <div class="section-label">Skills</div>
+                
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Technical</h4>
+                        <ul class="skill-list">
+                            <li>SQL</li>
+                            <li>Data Visualization</li>
+                            <li>SEO</li>
+                            <li>Microsoft Excel & PowerPoint</li>
+                            <li>Google Slides</li>
+                            <li>Analytics Platforms</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Strategy</h4>
+                        <ul class="skill-list">
+                            <li>Campaign Strategy & Execution</li>
+                            <li>Agile Project Management</li>
+                            <li>A/B Testing</li>
+                            <li>Audience Segmentation</li>
+                            <li>Content Development</li>
+                            <li>Creative Production</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Communication</h4>
+                        <ul class="skill-list">
+                            <li>Cross-functional Collaboration</li>
+                            <li>Client Reporting</li>
+                            <li>Stakeholder Communications</li>
+                            <li>Process Documentation</li>
+                            <li>Partnership Negotiation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2025 Karol Porbeni
+        </div>
+    </footer>
+</body>
+</html>
